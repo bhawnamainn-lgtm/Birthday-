@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Gift Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff0f0 0%, #ffd6d6 50%, #ffb3b3 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+
+#sparkleCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 640px;
+  max-width: 100%;
+  box-shadow: 0 40px 100px rgba(150,0,0,0.3), 0 10px 30px rgba(150,0,0,0.2);
+  border-radius: 28px;
+  animation: dropIn 1s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes dropIn {
+  from { opacity:0; transform: translateY(60px) scale(0.93); }
+  to   { opacity:1; transform: translateY(0) scale(1); }
+}
+
+/* ── CARD ── */
+.card {
+  border-radius: 28px;
+  overflow: hidden;
+  position: relative;
+  background: #fff;
+}
+
+/* ══ HERO — pure deep red, NO gradient to white inside ══ */
+.hero {
+  position: relative;
+  background: #c62828;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255,255,255,0.15) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(0,0,0,0.12) 0%, transparent 50%),
+    linear-gradient(175deg, #e53935 0%, #c62828 55%, #b71c1c 100%);
+  padding: 2.6rem 2.5rem 3.5rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* decorative half-circle pattern top */
+.hero-dots {
+  position: absolute;
+  top: 0; right: 0;
+  width: 160px; height: 160px;
+  opacity: 0.08;
+  background-image: radial-gradient(circle, #fff 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+/* smooth white wave at very bottom of hero */
+.hero-wave {
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  line-height: 0;
+}
+.hero-wave svg { display: block; width: 100%; }
+
+/* ribbon label */
+.ribbon-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 1.3rem;
+  position: relative;
+  z-index: 1;
+}
+.ribbon-line { width: 45px; height: 1px; background: rgba(255,255,255,0.38); }
+.ribbon-text {
+  font-size: 0.46rem;
+  letter-spacing: 0.5em;
+  color: rgba(255,255,255,0.75);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* hearts */
+.heart-cluster {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  z-index: 1;
+}
+.heart-main {
+  font-size: 3.8rem;
+  display: block;
+  line-height: 1;
+  animation: throb 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 16px rgba(255,255,255,0.45));
+}
+.heart-sm {
+  position: absolute;
+  color: rgba(255,255,255,0.7);
+  animation: throb 1.6s ease-in-out infinite;
+}
+.heart-sm.l { font-size: 1rem; top: 8px; left: -20px; animation-delay: 0.35s; }
+.heart-sm.r { font-size: 1rem; top: 8px; right: -20px; animation-delay: 0.7s; }
+
+@keyframes throb {
+  0%,100% { transform: scale(1); }
+  28% { transform: scale(1.18); }
+  56% { transform: scale(1.06); }
+}
+
+.hero-sub {
+  font-size: 0.5rem;
+  letter-spacing: 0.52em;
+  color: rgba(255,255,255,0.72);
+  text-transform: uppercase;
+  margin-bottom: 0.38rem;
+  position: relative; z-index: 1;
+}
+
+.hero-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3rem, 8vw, 4.6rem);
+  color: #fff;
+  line-height: 1.05;
+  text-shadow: 0 3px 24px rgba(0,0,0,0.22), 0 0 50px rgba(255,180,180,0.25);
+  position: relative; z-index: 1;
+}
+
+.star-row {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 0.75rem;
+  position: relative; z-index: 1;
+}
+.star {
+  color: rgba(255,255,255,0.65);
+  font-size: 0.68rem;
+  animation: starPop 2s ease-in-out infinite;
+}
+.star:nth-child(2) { animation-delay: 0.25s; color: #fff; font-size: 0.95rem; }
+.star:nth-child(3) { animation-delay: 0.5s; }
+.star:nth-child(4) { animation-delay: 0.25s; color: #fff; font-size: 0.95rem; }
+.star:nth-child(5) { animation-delay: 0.5s; }
+@keyframes starPop {
+  0%,100%{ opacity:0.55; transform:scale(1); }
+  50%{ opacity:1; transform:scale(1.35); }
+}
+
+/* ══ WHITE BODY ══ */
+.body {
+  padding: 2rem 2.6rem 2.5rem;
+  background: #fff;
+  position: relative;
+}
+
+.body::after {
+  content: '🌹';
+  position: absolute;
+  font-size: 9rem;
+  opacity: 0.035;
+  bottom: -10px; right: -10px;
+  pointer-events: none;
+  line-height: 1;
+}
+
+/* to block */
+.to-block {
+  text-align: center;
+  margin-bottom: 1.3rem;
+  animation: slideUp 0.6s 0.4s ease both;
+}
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.field-label {
+  font-size: 0.47rem;
+  letter-spacing: 0.5em;
+  color: #c62828;
+  text-transform: uppercase;
+  margin-bottom: 0.38rem;
+}
+
+.to-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.1rem;
+  font-weight: 600;
+  font-style: italic;
+  color: #1a1a1a;
+  border: none;
+  border-bottom: 2px solid #fadadd;
+  width: 100%;
+  text-align: center;
+  background: transparent;
+  outline: none;
+  transition: border-color 0.3s;
+  padding-bottom: 0.2rem;
+}
+.to-name::placeholder { color: #f5b3b3; font-weight: 300; }
+.to-name:focus { border-bottom-color: #e53935; }
+.to-name-static {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.1rem;
+  font-weight: 600;
+  font-style: italic;
+  color: #1a1a1a;
+  border-bottom: 2px solid #fadadd;
+  padding-bottom: 0.2rem;
+  display: inline-block;
+  min-width: 140px;
+}
+.from-static {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  color: #333;
+  border-bottom: 1.5px solid #fadadd;
+  padding-bottom: 0.15rem;
+  display: inline-block;
+  min-width: 120px;
+}
+
+/* ornament divider */
+.orn-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 1.2rem 0;
+  animation: slideUp 0.6s 0.55s ease both;
+}
+.orn-line { flex: 1; height: 1px; }
+.orn-line.l { background: linear-gradient(to right, transparent, #e53935 80%); }
+.orn-line.r { background: linear-gradient(to left, transparent, #e53935 80%); }
+.orn-center { color: #e53935; font-size: 0.72rem; display: flex; gap: 6px; }
+
+/* wish card */
+.wish-card {
+  background: linear-gradient(145deg, #fff6f6 0%, #fff0f0 60%, #ffeaea 100%);
+  border: 1px solid #fce4e4;
+  border-radius: 20px;
+  padding: 1.6rem 1.8rem;
+  margin-bottom: 1.4rem;
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.6s 0.7s ease both;
+}
+.wish-card::before {
+  content: '🌸';
+  position: absolute;
+  top: -4px; left: 8px;
+  font-size: 1.5rem;
+  opacity: 0.45;
+  transform: rotate(-20deg);
+}
+.wish-card::after {
+  content: '🌸';
+  position: absolute;
+  bottom: -4px; right: 8px;
+  font-size: 1.5rem;
+  opacity: 0.45;
+  transform: rotate(20deg) scaleX(-1);
+}
+
+.wish-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.07rem;
+  font-style: italic;
+  color: #3a3a3a;
+  line-height: 1.9;
+  text-align: center;
+}
+.wish-text b { color: #c62828; font-style: normal; font-weight: 600; }
+
+.tag-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+.tag {
+  font-size: 0.6rem;
+  font-family: 'Montserrat', sans-serif;
+  color: #c62828;
+  background: #fff;
+  border: 1.2px solid #fadadd;
+  border-radius: 50px;
+  padding: 0.3rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 2px 8px rgba(198,40,40,0.07);
+  transition: all 0.2s;
+}
+.tag:hover { background: #fff0f0; border-color: #e53935; transform: translateY(-1px); }
+
+/* personal message */
+.msg-block {
+  margin-bottom: 1.4rem;
+  animation: slideUp 0.6s 0.85s ease both;
+}
+.msg-input {
+  width: 100%;
+  background: #fff;
+  border: 1.5px solid #fce4e4;
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.02rem;
+  font-style: italic;
+  color: #444;
+  resize: none;
+  outline: none;
+  line-height: 1.75;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.msg-input:focus {
+  border-color: #e53935;
+  box-shadow: 0 0 0 3px rgba(229,57,53,0.08);
+}
+
+/* footer */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 1.2rem;
+  border-top: 1px dashed #fadadd;
+  animation: slideUp 0.6s 1s ease both;
+}
+.from-block { text-align: center; }
+.from-input {
+  border: none;
+  border-bottom: 1.5px solid #fadadd;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  color: #333;
+  background: transparent;
+  outline: none;
+  text-align: center;
+  width: 220px;
+  transition: border-color 0.3s;
+  padding-bottom: 0.15rem;
+}
+.from-input:focus { border-bottom-color: #e53935; }
+
+/* print button */
+.btn-row {
+  margin-top: 1.8rem;
+  display: flex;
+  justify-content: center;
+  animation: slideUp 0.6s 1.15s ease both;
+}
+.btn-print {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 1rem 2.8rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #b71c1c 0%, #e53935 50%, #c62828 100%);
+  color: #fff;
+  box-shadow: 0 8px 28px rgba(183,28,28,0.4);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-print::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255,255,255,0.18), transparent);
+  animation: shimBtn 2.8s 2s ease-in-out infinite;
+}
+@keyframes shimBtn { 0%{ left:-100%; } 50%,100%{ left:150%; } }
+.btn-print:hover { box-shadow: 0 12px 36px rgba(183,28,28,0.55); transform: translateY(-2px); }
+
+@media print {
+  body { background: white; padding: 0; }
+  #sparkleCanvas, .btn-row { display: none; }
+  .wrap { box-shadow: none; animation: none; }
+  .card { border: 1px solid #fadadd; }
+  * { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="sparkleCanvas"></canvas>
+
+<div class="wrap">
+  <div class="card">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-dots"></div>
+
+      <div class="ribbon-row">
+        <div class="ribbon-line"></div>
+        <div class="ribbon-text">A Gift From The Heart</div>
+        <div class="ribbon-line"></div>
+      </div>
+
+      <div class="heart-cluster">
+        <span class="heart-sm l">♥</span>
+        <span class="heart-main">♥</span>
+        <span class="heart-sm r">♥</span>
+      </div>
+
+      <div class="hero-sub">Celebrating You</div>
+      <div class="hero-title">Happy Birthday!</div>
+
+      <div class="star-row">
+        <span class="star">✦</span>
+        <span class="star">✦</span>
+        <span class="star">✦</span>
+        <span class="star">✦</span>
+        <span class="star">✦</span>
+      </div>
+
+      <!-- smooth wave into white body -->
+      <div class="hero-wave">
+        <svg viewBox="0 0 640 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,30 C100,70 200,0 320,35 C440,70 560,5 640,30 L640,70 L0,70 Z" fill="#ffffff"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- BODY -->
+    <div class="body">
+
+      <div class="to-block">
+        <div class="field-label">To My Dearest</div>
+        <div class="to-name-static">OM</div>
+      </div>
+
+      <div class="orn-divider">
+        <div class="orn-line l"></div>
+        <div class="orn-center">♥ ✦ ♥</div>
+        <div class="orn-line r"></div>
+      </div>
+
+      <div class="wish-card">
+        <p class="wish-text">
+          On this magical day, I want you to feel every ounce of love
+          the world holds for you. You are <b>extraordinary</b> — a rare soul
+          who makes everything brighter just by being here.
+          May this birthday shower you with <b>joy, laughter</b>, and moments
+          so beautiful they take your breath away.
+          Here's to you, today and always. 🎂 ✨
+        </p>
+        <div class="tag-row">
+          <div class="tag">🌹 Love &amp; Warmth</div>
+          <div class="tag">✨ Magic Moments</div>
+          <div class="tag">🎁 Dreams Fulfilled</div>
+        </div>
+      </div>
+
+      <div class="msg-block">
+        <div class="field-label">Personal Message</div>
+        <textarea class="msg-input" rows="3">Every moment spent with you is a treasure I hold close to my heart. You make the world a more beautiful place just by being in it. Wishing you endless happiness, today and every single day. 🌹</textarea>
+      </div>
+
+      <div class="card-footer">
+        <div class="from-block">
+          <div class="field-label">With All My Love</div>
+          <div class="from-static">Stranger</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-print" onclick="window.print()">🎁 &nbsp; Print / Save This Card</button>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('sparkleCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+const COLORS = ['#ffffff','#ffb3b3','#ff8080','#ffd6d6','#ff5555','#ffcccc'];
+
+class P {
+  constructor() { this.reset(true); }
+  reset(initial) {
+    this.x  = Math.random() * (W||800);
+    this.y  = initial ? Math.random() * (H||600) : (H||600) + 20;
+    this.vx = (Math.random() - 0.5) * 0.5;
+    this.vy = -(0.6 + Math.random() * 1.4);
+    this.r  = 1.5 + Math.random() * 3.5;
+    this.alpha = 0.5 + Math.random() * 0.5;
+    this.decay = 0.004 + Math.random() * 0.009;
+    this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+    this.heart = Math.random() > 0.55;
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.alpha;
+    ctx.fillStyle = this.color;
+    if (this.heart) {
+      const s = this.r * 0.6;
+      ctx.translate(this.x, this.y);
+      ctx.beginPath();
+      ctx.moveTo(0, s);
+      ctx.bezierCurveTo(-s*2, -s*0.8, -s*3.2, s*1.6, 0, s*3.2);
+      ctx.bezierCurveTo(s*3.2, s*1.6, s*2, -s*0.8, 0, s);
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy;
+    this.alpha -= this.decay;
+    if (this.alpha <= 0) this.reset(false);
+  }
+}
+
+for (let i = 0; i < 65; i++) particles.push(new P());
+
+(function loop() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
